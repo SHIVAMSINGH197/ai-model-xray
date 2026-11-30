@@ -1,0 +1,23 @@
+# Ignore huge diagnostic image folders
+dataset/train/
+dataset/validation/
+dataset/test/
+saved_images/
+uploads/
+logs/
+
+# Ignore compiled python blocks
+__pycache__/
+*.pyc
+
+# Ignore heavy localized model checkpoints
+models/best_model.keras
+models/best_model.h5
+
+# Android specific ignores
+.gradle/
+local.properties
+.idea/
+android_app/build/
+android_app/app/build/
+*.apk

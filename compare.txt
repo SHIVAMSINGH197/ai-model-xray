@@ -1,0 +1,76 @@
+Detailed Classification Report (DenseNet121):
+              precision    recall  f1-score   support
+
+       COVID     0.9206    0.9831    0.9508        59
+      Cancer     0.4225    0.6154    0.5010       390
+      Normal     0.9305    0.9405    0.9355       370
+   Pneumonia     0.4065    0.2336    0.2967       428
+Tuberculosis     0.9848    0.9286    0.9559        70
+
+    accuracy                         0.6158      1317
+   macro avg     0.7330    0.7402    0.7280      1317
+weighted avg     0.6122    0.6158    0.6010      1317
+
+
+Detailed Classification Report (ResNet50V2):
+              precision    recall  f1-score   support
+
+       COVID     0.9077    1.0000    0.9516        59
+      Cancer     0.3380    0.1872    0.2409       390
+      Normal     0.9755    0.8595    0.9138       370
+   Pneumonia     0.4783    0.7220    0.5754       428
+Tuberculosis     1.0000    0.9143    0.9552        70
+
+    accuracy                         0.6249      1317
+   macro avg     0.7399    0.7366    0.7274      1317
+weighted avg     0.6234    0.6249    0.6085      1317
+
+
+
+================================================================================
+📊 ARCHITECTURE COMPARISON LEADERBOARD (NO FILES SAVED)
+================================================================================
+    Architecture  Test Accuracy (%)  Test Loss  Precision (Macro)  Recall (Macro)  F1-Score (Macro)  F1-Score (Weighted)
+     DenseNet121              61.58     0.5721             0.7330          0.7402            0.7280               0.6010
+      ResNet50V2              62.49     0.6376             0.7399          0.7366            0.7274               0.6085
+EfficientNetV2B0              31.97     1.4267             0.1220          0.1991            0.1304               0.2067
+
+
+
+
+
+
+              precision    recall  f1-score   support
+
+       COVID     0.9344    0.9661    0.9500        59
+      Cancer     0.5120    0.1641    0.2485       390
+      Normal     0.8129    0.9514    0.8767       370
+   Pneumonia     0.4953    0.7313    0.5906       428
+Tuberculosis     1.0000    0.9429    0.9706        70
+
+    accuracy                         0.6469      1317
+   macro avg     0.7509    0.7511    0.7273      1317
+weighted avg     0.6360    0.6469    0.6060      1317
+
+================================================================================
+
+
+
+
+
+
+
+
+
+
+
+
+25 8 2026
+
+              precision    recall  f1-score   support
+
+       COVID     0.8358    0.9492    0.8889        59
+      Cancer     1.0000    0.9467    0.9726        75
+      Normal     0.8840    0.9676    0.9239       370
+   Pneumonia     0.9596    0.8879    0.9223       428
+Tuberculosis     0.9841    0.8857    0.9323        70

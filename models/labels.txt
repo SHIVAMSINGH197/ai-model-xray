@@ -1,0 +1,5 @@
+COVID
+Cancer
+Normal
+Pneumonia
+Tuberculosis

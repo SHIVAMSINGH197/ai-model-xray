@@ -1,0 +1,184 @@
+Medical_Image_Diagnosis_AI/
+│
+├── dataset/
+│   ├── train/
+│   │   ├── Normal/
+│   │   ├── COVID/
+│   │   ├── Pneumonia/
+│   │   └── Tuberculosis/
+│   ├── validation/
+│   │   ├── Normal/
+│   │   ├── COVID/
+│   │   └── ...
+│   └── test/
+│       ├── Normal/
+│       ├── COVID/
+│       └── ...
+│
+├── notebooks/
+│   ├── 1_EDA.ipynb                   # Exploratory Data Analysis (checking image counts/sizes)
+│   ├── 2_Model_Training.ipynb        # Training DenseNet121/ResNet50
+│   └── 3_Model_Evaluation.ipynb      # Running test scores & generating reports
+│
+├── models/
+│   ├── best_model.keras              # Full Keras model (native TensorFlow format)
+│   ├── best_model.tflite             # Optimized, compressed mobile model
+│   └── labels.txt                    # Plain text file listing classes line-by-line
+│
+├── training/
+│   ├── __init__.py
+│   ├── preprocess.py                 # Image resizing (224x224) and scaling
+│   ├── train_pipeline.py             # Script execution of model training
+│   └── export_tflite.py              # Script to convert .keras to .tflite with quantization
+│
+├── reports/
+│   ├── accuracy_loss_graph.png       # Visual of training vs validation scores over epochs
+│   ├── confusion_matrix.png          # Visual showing exactly where the AI gets confused
+│   └── classification_report.txt     # Text file containing Precision, Recall, and F1-Scores
+│
+├── streamlit_app/
+│   ├── app.py                        # Web interface for instant model testing
+│   └── requirements.txt              # Dependencies specifically for the web app deployment
+│
+├── android_app/                      # Android Studio Project Root
+│   ├── build.gradle                  # Project-level build configurations
+│   ├── settings.gradle
+│   └── app/
+│       ├── build.gradle              # App-level dependencies (CameraX, TFLite Support)
+│       └── src/
+│           ├── main/
+│           │   ├── AndroidManifest.xml # Declares Camera, Gallery, and Storage permissions
+│           │   ├── assets/
+│           │   │   ├── best_model.tflite # The mobile model embedded directly in the app
+│           │   │   └── labels.txt
+│           │   ├── java/com/medical/ai/diagnosis/
+│           │   │   ├── MainActivity.kt # Main UI controller logic
+│           │   │   ├── camera/         # CameraX implementation logic
+│           │   │   ├── tflite/         # TFLite Interpreter wrapper & image preprocessor
+│           │   │   └── utils/          # Image bitmap conversion utilities
+│           │   └── res/
+│           │       ├── layout/         # XML UI layouts (buttons, camera view, result text)
+│           │       └── drawable/       # Icons and app logos
+│           └── release/
+│               └── app-release.apk   # Your final generated, signed APK file
+│
+├── requirements.txt                  # Python dependencies for the core ML environment
+├── .gitignore                        # Prevents committing heavy datasets/models to GitHub
+└── README.md                         # Project documentation
+
+
+
+android_app/                          # Android Studio Project Root
+│
+├── build.gradle                      # Project-level build configuration script
+├── settings.gradle                   # Project module registry definitions
+├── gradle.properties                 # Studio JVM execution configurations
+│
+└── app/                              # Main Application Module
+    ├── build.gradle                  # App-level dependencies (CameraX & TFLite Support)
+    ├── proguard-rules.pro            # Code obfuscation configurations for release compilation
+    │
+    └── src/
+        └── main/
+            ├── AndroidManifest.xml   # Registers Camera permissions and target SDK values
+            │
+            ├── assets/               # Local Edge Deployment Vault
+            │   ├── best_model.tflite # The compressed 8-bit quantized model binary
+            │   └── labels.txt        # Line-by-line classification targets
+            │
+            ├── java/
+            │   └── com/
+            │       └── medical/
+            │           └── ai/
+            │               └── diagnosis/
+            │                   ├── MainActivity.kt  # View lifecycle and user interaction router
+            │                   └── tflite/
+            │                       └── Classifier.kt # Implements local tensor buffer loops
+            │
+            └── res/                  # App Non-Code Visual Resources
+                ├── layout/
+                │   └── activity_main.xml # UI structural layouts (buttons, preview lenses)
+                ├── drawable/
+                │   # Storage area for loose graphic icons and app images
+                └── values/
+                    # Built-in baseline configuration files created automatically by Android Studio:
+                    ├── colors.xml    
+                    ├── strings.xml   
+                    └── themes.xml
+
+
+
+Epoch 1/15
+WARNING:tensorflow:From E:\Medical_Image_Diagnosis_AI\venv\lib\site-packages\keras\src\utils\tf_utils.py:492: The name tf.ragged.RaggedTensorValue is deprecated. Please use tf.compat.v1.ragged.RaggedTensorValue instead.
+
+WARNING:tensorflow:From E:\Medical_Image_Diagnosis_AI\venv\lib\site-packages\keras\src\engine\base_layer_utils.py:384: The name tf.executing_eagerly_outside_functions is deprecated. Please use tf.compat.v1.executing_eagerly_outside_functions instead.
+
+179/179 [==============================] - 595s 3s/step - loss: 0.7306 - accuracy: 0.7153 - val_loss: 0.3188 - val_accuracy: 0.8820
+Epoch 2/15
+179/179 [==============================] - 441s 2s/step - loss: 0.3774 - accuracy: 0.8478 - val_loss: 0.2413 - val_accuracy: 0.9256
+Epoch 3/15
+179/179 [==============================] - 433s 2s/step - loss: 0.3260 - accuracy: 0.8727 - val_loss: 0.2069 - val_accuracy: 0.9326
+Epoch 4/15
+179/179 [==============================] - 370s 2s/step - loss: 0.3020 - accuracy: 0.8869 - val_loss: 0.1960 - val_accuracy: 0.9213
+Epoch 5/15
+179/179 [==============================] - 344s 2s/step - loss: 0.2890 - accuracy: 0.8888 - val_loss: 0.1837 - val_accuracy: 0.9466
+Epoch 6/15
+179/179 [==============================] - 268s 1s/step - loss: 0.2723 - accuracy: 0.8957 - val_loss: 0.1841 - val_accuracy: 0.9410
+Epoch 7/15
+179/179 [==============================] - 287s 2s/step - loss: 0.2761 - accuracy: 0.8917 - val_loss: 0.2317 - val_accuracy: 0.9213
+✅ Training complete! The robust baseline has been secured inside models/best_model.keras
+
+
+
+(venv) PS E:\Medical_Image_Diagnosis_AI> python -m training.export_tflite
+2026-07-14 05:49:16.965870: I tensorflow/core/util/port.cc:113] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+WARNING:tensorflow:From E:\Medical_Image_Diagnosis_AI\venv\lib\site-packages\keras\src\losses.py:2976: The name tf.losses.sparse_softmax_cross_entropy is deprecated. Please use tf.compat.v1.losses.sparse_softmax_cross_entropy instead.
+
+⚡ Converting Keras model to compressed mobile TFLite flatbuffer...
+WARNING:tensorflow:From E:\Medical_Image_Diagnosis_AI\venv\lib\site-packages\keras\src\backend.py:1398: The name tf.executing_eagerly_outside_functions is deprecated. Please use tf.compat.v1.executing_eagerly_outside_functions instead.
+
+WARNING:tensorflow:From E:\Medical_Image_Diagnosis_AI\venv\lib\site-packages\keras\src\layers\pooling\max_pooling2d.py:161: The name tf.nn.max_pool is deprecated. Please use tf.nn.max_pool2d instead.
+
+2026-07-14 05:49:21.877082: I tensorflow/core/platform/cpu_feature_guard.cc:182] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.
+To enable the following instructions: SSE SSE2 SSE3 SSE4.1 SSE4.2 AVX2 AVX_VNNI FMA, in other operations, rebuild TensorFlow with the appropriate compiler flags.
+2026-07-14 05:50:25.566054: W tensorflow/compiler/mlir/lite/python/tf_tfl_flatbuffer_helpers.cc:378] Ignored output_format.
+2026-07-14 05:50:25.566170: W tensorflow/compiler/mlir/lite/python/tf_tfl_flatbuffer_helpers.cc:381] Ignored drop_control_dependency.
+2026-07-14 05:50:25.569608: I tensorflow/cc/saved_model/reader.cc:83] Reading SavedModel from: C:\Users\PRAKASH\AppData\Local\Temp\tmppoi8rgji
+2026-07-14 05:50:25.667735: I tensorflow/cc/saved_model/reader.cc:51] Reading meta graph with tags { serve }
+2026-07-14 05:50:25.667958: I tensorflow/cc/saved_model/reader.cc:146] Reading SavedModel debug info (if present) from: C:\Users\PRAKASH\AppData\Local\Temp\tmppoi8rgji
+2026-07-14 05:50:25.859278: I tensorflow/compiler/mlir/mlir_graph_optimization_pass.cc:388] MLIR V1 optimization pass is not enabled
+2026-07-14 05:50:25.913071: I tensorflow/cc/saved_model/loader.cc:233] Restoring SavedModel bundle.
+2026-07-14 05:50:27.412891: I tensorflow/cc/saved_model/loader.cc:217] Running initialization op on SavedModel bundle at path: C:\Users\PRAKASH\AppData\Local\Temp\tmppoi8rgji
+2026-07-14 05:50:27.875323: I tensorflow/cc/saved_model/loader.cc:316] SavedModel load for tags { serve }; Status: success: OK. Took 2305701 microseconds.
+2026-07-14 05:50:28.424544: I tensorflow/compiler/mlir/tensorflow/utils/dump_mlir_util.cc:269] disabling MLIR crash reproducer, set env var `MLIR_CRASH_REPRODUCER_DIRECTORY` to enable.
+Summary on the non-converted ops:
+---------------------------------
+ * Accepted dialects: tfl, builtin, func
+ * Non-Converted Ops: 312, Total Ops 626, % non-converted = 49.84 %
+ * 312 ARITH ops
+
+- arith.constant:  312 occurrences  (f32: 309, i32: 3)
+
+
+
+  (f32: 62)
+  (f32: 3)
+  (f32: 58)
+  (f32: 120)
+  (f32: 1)
+  (f32: 1)
+  (f32: 1)
+  (f32: 62)
+  (f32: 2)
+  (f32: 1)
+✅ Mobile ready assets generated perfectly at: ./models/best_model.tflite
+📝 Corresponding label list saved to: ./models/labels.txt
+
+
+Component / Metric             Project Specification & Achievement
+Base Architecture              DenseNet121 (Feature Reuse Tracking)
+Input Shape Vector             (224, 224, 3) (RGB Normalized Array)
+Target Conditions              4-Class Diagnostic Array (COVID, Normal, Pneumonia, Tuberculosis)
+Peak Validation Performance    $94.66\%$ Accuracy (Achieved at Epoch 5)
+Optimal Structural Loss        $0.1837$ Cross-Entropy Loss
+Optimization Strategy          Native FLOAT32 Engine Execution

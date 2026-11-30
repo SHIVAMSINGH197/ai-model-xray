@@ -1,0 +1,4 @@
+COVID
+Normal
+Pneumonia
+Tuberculosis

@@ -1,0 +1,10 @@
+streamlit
+tensorflow
+numpy
+pillow
+plotly
+opencv-python
+fpdf2
+matplotlib
+scikit-learn
+seaborn
